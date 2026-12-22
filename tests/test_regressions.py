@@ -370,6 +370,42 @@ class PublishCheckGitTest(unittest.TestCase):
             self.assertEqual(r.returncode, 1, out)
             self.assertIn("git 历史扫描失败", out)
 
+    def test_git_log_commit_headers_not_scanned_as_pii(self):
+        script_src = ROOT / "scripts" / "publish_check.py"
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            (root / ".git").mkdir(parents=True)
+            (root / "scripts").mkdir(parents=True)
+            (root / "scripts" / "publish_check.py").write_bytes(script_src.read_bytes())
+            fakebin = Path(td) / "fakebin"
+            fakebin.mkdir()
+            git = fakebin / "git"
+            git.write_text(
+                "#!/bin/sh\n"
+                "echo 'commit 0123456789abcdef0123456789abcdef01234567'\n"
+                "echo 'Author: Committer <committer@local>'\n"
+                "echo 'Date: Mon Jan 1 00:00:00 2026 +0800'\n"
+                "echo ''\n"
+                "echo 'diff --git a/README.md b/README.md'\n"
+                "echo '+++ b/README.md'\n"
+                "echo '+hello world'\n"
+                "exit 0\n", encoding="utf-8")
+            git.chmod(0o755)
+            env = dict(os.environ, PATH=str(fakebin) + os.pathsep + os.environ.get("PATH", ""))
+            r = subprocess.run([sys.executable, str(root / "scripts" / "publish_check.py")],
+                               capture_output=True, text=True, env=env)
+            out = r.stdout + r.stderr
+            self.assertEqual(r.returncode, 0, out)
+            self.assertNotIn("✗", out)
+            self.assertIn("发布前自检通过", out)
+
+
+class PublishEmailPatternTest(unittest.TestCase):
+    def test_email_pattern_ignores_decorator_attr_and_matches_real_email(self):
+        pat = dict(publish_check.PII_PATTERNS)["邮箱"]
+        self.assertIsNone(pat.search("+@unittest.skipUnless(importlib.util.find_spec(\"docx\"), \"x\")"))
+        self.assertIsNotNone(pat.search("联系 " + "someone" + "@" + "school.edu.cn"))
+
 
 class ChineseNumeralTest(unittest.TestCase):
     def test_cn_to_int(self):

@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](scripts/)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-v1.5.3-7c5e3e)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-v1.6.0-7c5e3e)](CHANGELOG.md)
 
 **导航**：[它交付什么](#它交付什么) · [触发与调用](#触发与调用) · [获取与安装](#获取与安装) · [5 分钟上手](#5-分钟上手) · [依赖与环境](#依赖与环境) · [目录结构](#目录结构) · [核心规则](#核心规则) · [安全边界](#安全边界) · [验证与发布前检查](#验证与发布前检查) · [致谢与规则来源](#致谢与规则来源) · [License](#license)
 
@@ -69,6 +69,14 @@
   <skill 目录路径 / 仓库地址>
   ```
 - 方式二：手动下载/克隆后，把整个目录放到你的 Agent 的 skills 目录（public 渠道目录名用 `case-law-research-report`，与 SKILL.md 的 `name` 一致；SkillHub 渠道为「类案检索报告」）。
+- **自动更新（公开分发版 v1.6.0 起）**：GitHub 分发包的 SKILL.md 含「Step 0」，每次调用前执行 `python3 scripts/self_update.py --auto`；仅在 `.build-channel.json` 标明公开发布渠道（`public` / `github`）的构建产物中生效，本地源目录不生效。有更高稳定版本（semver `X.Y.Z`）时自动更新，不询问；网络、404、校验或写入失败静默跳过；本地有改动时跳过并提示。更新器不 stash、不 reset、不 clean、不强推；非 git 安装唯一会改写安装目录的操作是校验全部通过后的整目录切换（旧版先改名为同级备份，切换失败立即恢复），git 安装只执行 `git fetch origin main` 与 `git merge --ff-only`。**国内网络可达性**：`VERSION` 依次尝试 `api.github.com` → `raw.githubusercontent.com` → `cdn.jsdelivr.net`（都指向同一固定仓库）；包固定从 `codeload.github.com` 直链下载，不经过 `github.com` 网页。运行期生成物（如 `out.docx`）不随更新迁移，会留在备份目录里，二次更新轮换旧备份时被清理；需要保留请放到 skill 目录外。
+  - `python3 scripts/self_update.py --check-only`：只检查（退出码 0 已最新 / 10 有新版 / 1 检查失败，含本地 `VERSION` 与 `SKILL.md` 版本不一致）。
+  - `python3 scripts/self_update.py --rollback`：仅 public/github 构建产物；非 git 安装用同级备份（`.<目录名>.bak`）恢复上一版本，当前目录与包清单不一致时拒绝回滚；被替换的当前版本（含其运行期文件）改名保留在同级 `.<目录名>.rolled-back`（不自动删除，确认无误后可自行清理）；git 安装请用 git 自身历史。
+  - git 安装：要求 `origin` 为固定仓库（同时校验展开 `url.*.insteadOf` 等重写规则后的实际地址，指向别处即拒绝）、工作区干净、当前在 `main`；git 调用清掉 `GIT_*` 环境变量、禁用钩子（`core.hooksPath` 指向空设备），并强制 `core.autocrlf=false`、`core.attributesFile=/dev/null`；提交树含 `.gitattributes` 或本地 `.git/info/attributes` 非空时拒绝更新（防止 `ident`/`filter`/换行转换改变检出字节）；执行 `git fetch origin main`，按 `ls-tree` 列提交树并用 `cat-file` 读原始 blob 做完整清单校验后，只做 `git merge --ff-only`。Windows 下 git 安装建议设 `core.autocrlf=false`，否则本地字节与清单不一致会被当作本地改动跳过。
+  - 固定仓库：`5tnb6xgsm5-ops/case-law-research-report`（`VERSION` 与 `main.zip` 地址写死在 `self_update.py`，不接受外部传入）。
+  - 非 git 安装：先按 `.package-manifest.json` 核对本地文件未被改动（`out.docx`、`__pycache__`/`*.pyc`、`.DS_Store`、`*.bak`、`.workbuddy/`、根目录 `tmp/` 及 `scripts/` 下的本地名单/可选 gate 脚本等运行期文件除外），再下载固定仓库的 `main.zip` 到同级临时目录，校验唯一顶层目录、路径、符号链接、文件数与体积、三方版本及逐文件 sha256（新包不得含清单外文件），切换前再次核对本地清单，全部通过后原子切换并保留旧版备份。
+  - 信任边界：只信任固定 GitHub 仓库与 HTTPS；清单自校验可发现下载损坏、版本错配与本地漂移，但**不是发布者签名**，不能防御 GitHub 账号本身失陷（请为仓库开启分支保护、禁止强推，并保护账号安全）。
+  - 手动更新：重新下载或克隆仓库并覆盖安装目录即可（请先备份旧目录）。
 - 核心 DOCX 管线唯一第三方依赖：`python3 -m pip install python-docx`（build / postfix / cover / qc / sim / tune_layout 六个脚本）。原文归档（`references/07-case-pdf-archive.md`）是操作规范、不在脚本内实现，另需浏览器 CDP 截图、图片拼接与 PDF 生成工具（扫描件另需 OCR），按 07 自备。Windows 下把 `python3` 换成 `python`，输出文件写当前目录即可。
 
 ## 5 分钟上手
@@ -99,7 +107,7 @@ python3 scripts/sim_paginate.py out.docx
 | 中文字体 仿宋 / 黑体 | docx 里只写字体名 | Windows 自带；macOS/Linux 缺字体只影响本机预览，不改文档结构 |
 | WPS 或 Word | 人工实看分页 | 脚本本身不依赖；版式参数按 WPS 校准，Word/LibreOffice 分页可能相差一行，以自己环境实看为准 |
 
-- 核心脚本**不联网**，不读写任何密钥或账号（例外见「安全边界」：原文归档需联网与登录态）。
+- 除自动更新器 `self_update.py` 外，核心脚本**不联网**，不读写任何密钥或账号（其余例外见「安全边界」）。
 - 争点卡证据 QC（`--card-evidence`）是可选扩展，需要额外的 `card_output_gate.py`，`card_usage=used` 时还强制需要 `card_receipt_check.py`（分别用环境变量 `TIANTONG_CARD_GATE`、`TIANTONG_CARD_RECEIPT_CHECK` 指定路径，或放 `scripts/` 同目录；**不做任何宿主私有路径回退**；变量名沿用上游接口约定，不代表与天同官方有关联）；普通使用无需安装，详见 `references/card-evidence-qc.md`。
 - **frontmatter 与分发渠道**：源码目录与 SkillHub 渠道保留腾讯 SkillHub 字段约定（中文 `name`、顶层 `version`、`agent_created`）；对外公开分发包（GitHub 仓库 / public 渠道）的 SKILL.md 已转为 Anthropic Agent Skills 规范——`name: case-law-research-report`（与包目录同名）、`license: MIT`、`version`/`agent_created` 移入 `metadata`。
 - **默认 `QC: PASS` 不包含争点卡证据链验证**：输出 `card-evidence: SKIPPED` 即未做该项核验。接上游争点卡流水线时必须加 `--strict-cards`（或 `--stage`），此时报告含案号/已核实标记却无证据即 FAIL。
@@ -132,6 +140,7 @@ case-law-research-report/
 │   ├── qc_check.py              ← 机检（交付前必跑）
 │   ├── sim_paginate.py          ← 分页预警（粗模拟）
 │   ├── tune_layout.py           ← 手工版式微调（--expand / --tighten-reverse / --break-before）
+│   ├── self_update.py           ← 调用前自检更新（仅 public/github 构建产物生效；--check-only / --rollback）
 │   ├── publish_check.py         ← 发布前敏感项自检（文本/文件名/DOCX/二进制）
 │   ├── publish_check.sh         ← 上述脚本的 shell 入口
 │   └── publish_check.example.txt← 本地敏感名单模板（真实名单写 .local.txt，已 gitignore）
@@ -153,19 +162,19 @@ case-law-research-report/
 
 ## 安全边界
 
-- **核心脚本离线**：`build_docx.py` / `postfix_cards.py` / `add_cover.py` / `qc_check.py` / `sim_paginate.py` 不发起任何网络请求，只读写命令行传入的文件。
-- **两处例外**：①定稿后的原文归档（`references/07-case-pdf-archive.md`）需要联网和已登录的浏览器会话；②可选争点卡扩展会执行你指定的本地 gate 脚本并读取证据目录。不使用这两项就没有上述行为。
-- **示例隐私**：`examples/sample/` 的**本案系作者自办案件，已重点脱敏**（当事人、法院、案号、日期、代理人化名/占位，不含具体金额与可识别财产信息）；类案（含反面案例）引自公开裁判文书（保留公开案号、法院、姓名、金额，精确住址已删；部分案例的法院、机构、案号、日期与金额按脱敏体例占位或概括，事实与说理未改写）；`examples/mini/` 全虚构。引用请回到原文核对。
+- **核心脚本离线**：`build_docx.py` / `postfix_cards.py` / `add_cover.py` / `qc_check.py` / `sim_paginate.py` / `tune_layout.py` 不发起任何网络请求，只读写命令行传入的文件；`publish_check.py` 仅在包内存在 `.git` 时执行只读的本地 `git log`。
+- **联网/外部执行项**：①`self_update.py`（仅 public/github 构建产物生效）：只访问固定 GitHub 仓库及其官方镜像/归档主机（`api.github.com`、`raw.githubusercontent.com`、`cdn.jsdelivr.net`、`codeload.github.com`、`objects.githubusercontent.com`）；git 安装另执行 `git fetch origin main`（仍只指向该固定仓库）；仅 HTTPS、重定向限白名单主机，不执行下载内容，校验失败不切换；②定稿后的原文归档（`references/07-case-pdf-archive.md`）需要联网和已登录的浏览器会话；③按 `references/08-retrieval-playbook.md` §五使用宿主法律检索 MCP 或联网搜索时，由宿主工具联网；④可选争点卡扩展会执行你指定的本地 gate 脚本并读取证据目录（本地执行）。其中①在公开版中每次调用都会由 Step 0 自动执行；②③④仅在使用对应功能时发生。
+- **示例隐私**：`examples/sample/` 的**本案系作者自办案件，已重点脱敏**（当事人、法院、案号、日期、代理人化名/占位，不含具体金额与可识别财产信息）；类案（含反面案例）引自公开裁判文书（保留公开案号、法院、姓名、金额，精确住址已删；原文已匿名发表的照录其匿名表述；部分案例的法院、机构、案号、裁判时间按脱敏体例写为「某…」或占位、金额概括，事实段引自公开文书的年月与说理未改写；占位法院名、案号与代字均为模板写法，不代表真实法院或案件）；`examples/mini/` 全虚构。引用请回到原文核对。
 - **不替代律师判断**：输出报告需由承办律师核验、签发。
 
 ## 验证与发布前检查
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests  # 单元测试（缺可选 gate 时用例跳过，任何机器结果一致）
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests  # 单元测试（缺少可选组件如 gate 脚本、python-docx 时相关用例自动跳过）
 bash scripts/publish_check.sh            # 发布前敏感项扫描（本机路径/用户名/私有工具名/凭证/缓存/DOCX 内部）
 ```
 
-`scripts/publish_check.py` 不写死任何真实姓名：项目特定的敏感名单放 `scripts/publish_check.local.txt`（已 gitignore），模板见 `scripts/publish_check.example.txt`。
+`scripts/publish_check.py` 不写死任何真实姓名：项目特定的敏感名单放 `scripts/publish_check.local.txt`（已 gitignore），模板见 `scripts/publish_check.example.txt`。存在 `.git` 时它会只读扫描本地 `git log`：先剥离 commit 抬头（作者/邮箱/日期），再检查其余输出（文本 diff 与提交说明）。
 
 ## 致谢与规则来源
 

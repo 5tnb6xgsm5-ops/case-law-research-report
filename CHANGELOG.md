@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## v1.6.0 — 2026-12-22（公开分发版：调用前自动更新）
+
+- 新增 `scripts/self_update.py`（仅标准库）：`--auto` / `--check-only` / `--rollback`。固定仓库与 HTTPS、重定向白名单；版本只接受稳定 semver `X.Y.Z` 并按整数元组比较，只升不降；仅 `.build-channel.json` 标明公开发布渠道（`public` / `github`）的构建产物生效，本地源目录与 skillhub 渠道不生效。
+  - 国内可达端点：`VERSION` 依次尝试 `api.github.com`（Contents API）→ `raw.githubusercontent.com` → `cdn.jsdelivr.net`（同一固定仓库）；归档固定从 `codeload.github.com/.../zip/refs/heads/main` 直链下载（不经 `github.com` 网页）。
+  - git 安装：校验 `origin` 为固定仓库并核对展开 `url.*.insteadOf` 等重写规则后的实际地址、工作区干净、当前在 `main`；所有 git 调用清掉 `GIT_*` 环境变量、禁用钩子并强制 `core.autocrlf=false`、`core.attributesFile=/dev/null`；拒绝提交树中的 `.gitattributes` 与非空 `.git/info/attributes`（防 `ident`/`filter`/换行转换改变检出字节导致 merge 后校验失败）；`git fetch origin main` 后先校验 `FETCH_HEAD` 版本与清单：`ls-tree` 列提交树（拒绝非普通文件/非法路径），`cat-file` 读原始 blob 到临时目录走同一套清单校验（不用 `git archive`），再只做 `git merge --ff-only`。
+  - 非 git 安装：先按 `.package-manifest.json` 核对本地未被改动（生成物与缓存除外），下载 `main.zip` 到同级临时目录；校验唯一顶层目录、拒绝路径穿越/符号链接/特殊文件/加密项/重复路径、文件数与解压体积上限、`VERSION`/SKILL.md/清单三方版本一致与逐文件 sha256；全部通过后在最后一刻原子切换，同级保留旧版备份供 `--rollback`。
+  - 失败静默不阻断主流程；本地有改动时跳过并一句话提示；不 stash/reset/clean；不执行、不导入下载包内的任何脚本。
+- `SKILL.md` 增「**Step 0 · 调用前自动更新（必做）**」：调用前在 skill 根目录执行 `python3 scripts/self_update.py --auto`；更新成功后提示并继续本次主流程，不重新运行更新器。
+- 新增 `tests/test_self_update.py`（52 项）：semver 比较与解析、网络失败/404/响应大小上限、重定向白名单与处理器、非公开安装跳过、zip 路径穿越/符号链接/加密/炸弹/多根/重复/文件目录冲突、本地改动与额外文件跳过（含本地 VERSION/SKILL 被改时的提示）、可选 gate 脚本/本地名单等运行期文件忽略、新包含清单外文件拒绝、错误哈希/缺必需文件/版本不一致、切换失败恢复（含已有旧备份时两份都保留）与旧备份轮换、回滚（仅 public/github 安装、当前目录有本地改动时拒绝、运行期文件随旧版一起回滚、被替换版本改名保留）、git 脏工作区/不可信或被重写规则改写的 origin/非 fast-forward/版本不符/钩子不执行、`export-ignore` 隐藏清单外文件被拦截、提交树 `.gitattributes` 与本地 `.git/info/attributes` 被拒、全局 attributes 的 `ident` 被中和、删除 VERSION 时提示本地改动、版本源降级顺序（api→raw→jsDelivr）与 API base64 解析、端点主机校验，以及「绝不执行下载文件」；`tests/test_regressions.py` 增「git log 抬头邮箱不误报」「邮箱正则不误报装饰器」用例（全套 109 项；本地 9 项按可选组件跳过，公开包内 14 项跳过）。
+- `publish_check.py`：git 历史扫描剥离 commit 抬头（作者/邮箱/日期）后再检查其余输出（文本 diff 与提交说明）；邮箱正则要求本地部分以字母数字开头，避免 `+@unittest.skipUnless(...)` 一类装饰器被误报。
+- `.gitignore`：增 `scripts/card_output_gate.py`、`scripts/card_receipt_check.py`（本地可选 gate 脚本不入库）。
+- 文档：`README.md` 补自动更新、检查、回滚、国内可达端点与 Windows `core.autocrlf` 建议；目录树补 `self_update.py`；离线脚本清单补 `tune_layout.py` 并改列「联网/外部执行项」；`publish_check.py` 的只读 `git log` 行为注明。
+- 版本 1.6.0。
+
 ## v1.5.3 — 2026-12-22（示例来源口径校正：本案重点脱敏，类案系公开文书）
 
 - **明确示例构成**：`examples/sample/` 的「本案」系作者自办案件，是**重点脱敏对象**（当事人、法院、案号、日期、代理人化名/占位，不含具体金额与可识别财产信息，仅保留争点所必需的法律关系结构）；其余类案（含反面案例）均引自**公开裁判文书**，保留公开案号、法院、姓名与金额，其中案例八、案例十、反面案例一、反面案例二按脱敏体例将法院名、机构名、案号、日期与金额写为「某…」、占位或概括，事实与说理未作改写。

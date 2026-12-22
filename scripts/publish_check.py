@@ -11,7 +11,7 @@
 用法：python3 scripts/publish_check.py [--local-list PATH] [--require-local-list]
 退出码：0 通过 / 1 有阻断项（含未按要求提供本地名单）/ 2 参数错误。
 
-已知边界：git 历史仅扫描文本 diff（不逐个解包历史 DOCX/二进制）；DOCX 图片不做 OCR；
+已知边界：git 历史剥离 commit 抬头（作者/邮箱/日期）后扫描其余输出（含各次提交的文本 diff 与提交说明）；不逐个解包历史 DOCX/二进制；DOCX 图片不做 OCR；
 「本地敏感名单」靠人工维护，自检通过不等于隐私合规证明，发布前仍需人工/多 Agent 复核。
 """
 import argparse
@@ -46,7 +46,7 @@ CRED_PATTERNS = [
 ]
 # 个人信息（只报规则名）
 PII_PATTERNS = [
-    ("邮箱", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
+    ("邮箱", re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")),
     ("手机号", re.compile(r"(?<![0-9A-Za-z])1[3-9]\d{9}(?![0-9A-Za-z])")),
     ("身份证号", re.compile(
         r"(?<![0-9A-Za-z])[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])"
@@ -221,7 +221,10 @@ def main(argv=None):
                       % (r.returncode, (r.stderr or "").strip()[:200]))
                 fails += 1
             else:
-                hits = scan_text("git 历史", r.stdout, terms)
+                diff_text = "\n".join(
+                    ln for ln in r.stdout.splitlines()
+                    if not re.match(r"^(commit [0-9a-f]{7,40}|Author:|Date:|Merge:|AuthorDate:|CommitDate:)", ln))
+                hits = scan_text("git 历史", diff_text, terms)
                 fails += len(hits)
         except (subprocess.SubprocessError, OSError) as exc:
             print("  ✗ git 历史扫描失败：%s" % exc)

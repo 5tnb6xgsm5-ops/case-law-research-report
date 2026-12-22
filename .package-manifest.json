@@ -6,31 +6,31 @@
    "size": 49
   },
   ".gitignore": {
-   "sha256": "1dbcd7b42098f9b3a91013099406774bf3af6c5dd801c2f665c90cdc8cad86eb",
-   "size": 94
+   "sha256": "011543323320344a3094a2e33a3af2a24b56b20c7caf80e98f85929fba82caa5",
+   "size": 152
   },
   "AUTHORS.md": {
-   "sha256": "b5d1902622fee7f70a12cbd126a41b235b0564c9b8aad41dce5bba02542179e6",
-   "size": 1915
+   "sha256": "f13a50abd83126d4de872238c2857bc0dd310e20f919e00d261dc7ecb98d83b9",
+   "size": 1900
   },
   "CHANGELOG.md": {
-   "sha256": "da4bba7909f1713dc13f43a244adc9d0b63fbf5316bf2648d8901f275dbf4586",
-   "size": 25313
+   "sha256": "a4b59a111cfe22c5392bfd79fb868df4b50bbe3b5a1e6f465c1bc0551eefca7f",
+   "size": 29570
   },
   "LICENSE": {
    "sha256": "e3c38d4ef593db1a039e3e12142c6f6ba1ca7e3606b710437f769d1879823841",
    "size": 1363
   },
   "README.md": {
-   "sha256": "a52841cb3bba11b6c9c6759386de40140922ec1d943ae8344fd1fcf41d2e0ad2",
-   "size": 14381
+   "sha256": "8a62660cef53dc58d90630a3c5f34492b7790b4f38f31083ca4308da57b21642",
+   "size": 19235
   },
   "SKILL.md": {
-   "sha256": "1ea7ca19abd3150ed64ca7698b0b91911da9d7ae771a1566ccf7369e1af593dc",
-   "size": 19509
+   "sha256": "9d6401efcac0112f69a76fb68f5b0e409d4b8f4eeb95087884e5e66f5f7c77aa",
+   "size": 20249
   },
   "VERSION": {
-   "sha256": "c03e3824001f39b9518249b8d6522422fc4de7227e12a568c0164662b03b7758",
+   "sha256": "cb1d9a30bc4ab8a397f39b7d786bb82aca0b816077eefc35d7c822017d75f6a5",
    "size": 6
   },
   "examples/mini/README.md": {
@@ -46,8 +46,8 @@
    "size": 5618
   },
   "examples/sample/README.md": {
-   "sha256": "bf2174bbd9134d53dac78f347bc7c0cae74d3004dab063cdbf9942098a186f8c",
-   "size": 3303
+   "sha256": "f05daedaaa142f027e5b034c4046d0bbcb9ba28378e089665ae7a86636a436e0",
+   "size": 3513
   },
   "examples/sample/meta.json": {
    "sha256": "c9bc45b5df199a711e12d1c37d27da654567154d24afd16da601187866d84a7c",
@@ -114,8 +114,8 @@
    "size": 369
   },
   "scripts/publish_check.py": {
-   "sha256": "57a52ab8ad339b0a88dbb1fc7cbc94bb47074438c2588ea53aee2e5a8e57db63",
-   "size": 10852
+   "sha256": "48aa34bcc693f305ff6a205842fc86fda8053c8649faeff433a1c61bd89ad73b",
+   "size": 11208
   },
   "scripts/publish_check.sh": {
    "sha256": "eb768600250d917076a3af46f692f88ff8efb8a6e3259db605678973ea608ea8",
@@ -124,6 +124,10 @@
   "scripts/qc_check.py": {
    "sha256": "29a448371de874dba3113b8398d1906bd67046bcd23241faaf9882aea196ebe5",
    "size": 21736
+  },
+  "scripts/self_update.py": {
+   "sha256": "65e44f51112594843633f8d6d4038791e7b27578d4fc4295de63a84e5a1e0d95",
+   "size": 32915
   },
   "scripts/sim_paginate.py": {
    "sha256": "f19df9cdd5dbae333911a80f7291212c60f18e4e50a5cae1259929232f522527",
@@ -166,10 +170,14 @@
    "size": 4708
   },
   "tests/test_regressions.py": {
-   "sha256": "8d0a955d6ac49c2fb0321839cfd0614c329debce2cc18b9356c6038b391430ad",
-   "size": 23335
+   "sha256": "ad4925b9ce8aa5d9a6d599eabc53cc8717b921dfff45806bc20b47b0a5122b28",
+   "size": 25174
+  },
+  "tests/test_self_update.py": {
+   "sha256": "4539b43a7ee50387c01dc7cd933cff3b9657df1d748e980ebaa904da710d938c",
+   "size": 43054
   }
  },
  "name": "case-law-research-report",
- "version": "1.5.3"
+ "version": "1.6.0"
 }

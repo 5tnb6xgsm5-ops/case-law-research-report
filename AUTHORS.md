@@ -12,7 +12,7 @@
 
 > 李攀燊：《如何制作一份形式合格的类案检索报告》，天同诉讼圈，2024-08-27（原文：https://www.tiantonglaw.com/Content/2024/08-28/1536225408.html）
 
-**特此郑重感谢李攀燊律师与天同律师事务所的实务经验分享与无私帮助。** 没有这篇文章的系统梳理，本 skill 不可能成形。文中规则与出处的逐条对照见 [`references/00-style-rules.md`](references/00-style-rules.md)。
+**特此郑重感谢李攀燊律师与天同律师事务所的实务经验分享。** 没有这篇文章的系统梳理，本 skill 不可能成形。文中规则与出处的逐条对照见 [`references/00-style-rules.md`](references/00-style-rules.md)。
 
 ## 权利边界
 
