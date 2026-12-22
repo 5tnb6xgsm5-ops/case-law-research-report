@@ -1,0 +1,175 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  ".build-channel.json": {
+   "sha256": "2f9ed5546b37bb5921faf85cc9d9ffae82aad1a435aa0dbff3fe984a59729741",
+   "size": 49
+  },
+  ".gitignore": {
+   "sha256": "1dbcd7b42098f9b3a91013099406774bf3af6c5dd801c2f665c90cdc8cad86eb",
+   "size": 94
+  },
+  "AUTHORS.md": {
+   "sha256": "b5d1902622fee7f70a12cbd126a41b235b0564c9b8aad41dce5bba02542179e6",
+   "size": 1915
+  },
+  "CHANGELOG.md": {
+   "sha256": "da4bba7909f1713dc13f43a244adc9d0b63fbf5316bf2648d8901f275dbf4586",
+   "size": 25313
+  },
+  "LICENSE": {
+   "sha256": "e3c38d4ef593db1a039e3e12142c6f6ba1ca7e3606b710437f769d1879823841",
+   "size": 1363
+  },
+  "README.md": {
+   "sha256": "a52841cb3bba11b6c9c6759386de40140922ec1d943ae8344fd1fcf41d2e0ad2",
+   "size": 14381
+  },
+  "SKILL.md": {
+   "sha256": "1ea7ca19abd3150ed64ca7698b0b91911da9d7ae771a1566ccf7369e1af593dc",
+   "size": 19509
+  },
+  "VERSION": {
+   "sha256": "c03e3824001f39b9518249b8d6522422fc4de7227e12a568c0164662b03b7758",
+   "size": 6
+  },
+  "examples/mini/README.md": {
+   "sha256": "6e925df07b542e8831a5da14cdce40cdd5b953122995ddcf3f71e09bbc6d2799",
+   "size": 840
+  },
+  "examples/mini/meta.json": {
+   "sha256": "dd09d3b04de57b4d46ef3ba20ce5f7bc77b5487c6e1c84b61aa071d6e62a7dac",
+   "size": 264
+  },
+  "examples/mini/report.md": {
+   "sha256": "697e6d7ceffea6854557b6c586d2ec0d259a36a53494e8896fd82d2a8c04f0ed",
+   "size": 5618
+  },
+  "examples/sample/README.md": {
+   "sha256": "bf2174bbd9134d53dac78f347bc7c0cae74d3004dab063cdbf9942098a186f8c",
+   "size": 3303
+  },
+  "examples/sample/meta.json": {
+   "sha256": "c9bc45b5df199a711e12d1c37d27da654567154d24afd16da601187866d84a7c",
+   "size": 279
+  },
+  "examples/sample/report.md": {
+   "sha256": "9b535f0dd7e21276377085b822825d97d9881935fcb50f9a8b54c5c5c15e9270",
+   "size": 45765
+  },
+  "references/00-style-rules.md": {
+   "sha256": "d3de5021099ef4ff7e5a3bf8eaf0dbe31556cf473b26a5108ef1e08e8b178cce",
+   "size": 7085
+  },
+  "references/01-conclusion.md": {
+   "sha256": "6019bf8c346af74f09914550888a6e3832552fa6b1010e93e60844f13afce6c4",
+   "size": 4757
+  },
+  "references/02-case-summary.md": {
+   "sha256": "b9a586b54bc35e1bea92a9dd5cf559a92b5eae97180fc86c3ff5ccd2376e29f3",
+   "size": 5477
+  },
+  "references/03-layout.md": {
+   "sha256": "48583a261520de224c1d94aace99c4712015bbc5992dd43fbe8a6ebd6faea46a",
+   "size": 8848
+  },
+  "references/04-qc-checklist.md": {
+   "sha256": "bd1c54afee53485fb4a01160084e2f7cd4d3f86a1005630b2955111bdcbf742f",
+   "size": 5457
+  },
+  "references/05-modes.md": {
+   "sha256": "1cccd117c743c7a0c53a8314a761e787698ca3ccf6454df8cbdafb9ae01481f7",
+   "size": 1349
+  },
+  "references/06-search-scope.md": {
+   "sha256": "46eff3752ab61a1723dd6cb91f527ee0e822755b4e451adc246c8ae6b199af2e",
+   "size": 6469
+  },
+  "references/07-case-pdf-archive.md": {
+   "sha256": "ef25c14b15022803442b198d5481109208c4232c1ff4868cb00042373bbcdec8",
+   "size": 8061
+  },
+  "references/08-retrieval-playbook.md": {
+   "sha256": "9021868c4a9bc354c7b268a97af68b01993718971fd2e0a8d3a6822a684a31ff",
+   "size": 6046
+  },
+  "references/card-evidence-qc.md": {
+   "sha256": "e69905dbcea40e021d722af90b5ccaca30c8084634d99c18e6867a55b27aa24e",
+   "size": 1779
+  },
+  "scripts/add_cover.py": {
+   "sha256": "0efe4e38d5fc7711c5265cc4fe7f44c03d9fc5085f2ec88667567f43b22556fc",
+   "size": 2970
+  },
+  "scripts/build_docx.py": {
+   "sha256": "d61db7c982a7924e404a02586bba7850d9d051cf20b47c6ec4335acf3c731eff",
+   "size": 5957
+  },
+  "scripts/postfix_cards.py": {
+   "sha256": "04c7794641ec8dc44706fb12a2bd27b48ebb0145164875ab814c81a40541d6cf",
+   "size": 6513
+  },
+  "scripts/publish_check.example.txt": {
+   "sha256": "2c45d590154cf44c8f0f2a83465f9d3c8475c01b3d0ea6122f43c89a36952b79",
+   "size": 369
+  },
+  "scripts/publish_check.py": {
+   "sha256": "57a52ab8ad339b0a88dbb1fc7cbc94bb47074438c2588ea53aee2e5a8e57db63",
+   "size": 10852
+  },
+  "scripts/publish_check.sh": {
+   "sha256": "eb768600250d917076a3af46f692f88ff8efb8a6e3259db605678973ea608ea8",
+   "size": 144
+  },
+  "scripts/qc_check.py": {
+   "sha256": "29a448371de874dba3113b8398d1906bd67046bcd23241faaf9882aea196ebe5",
+   "size": 21736
+  },
+  "scripts/sim_paginate.py": {
+   "sha256": "f19df9cdd5dbae333911a80f7291212c60f18e4e50a5cae1259929232f522527",
+   "size": 7533
+  },
+  "scripts/tune_layout.py": {
+   "sha256": "2de43b9b98cc02f970b196886e5a00ac9a30fd0140904e7e508acda49bb993b1",
+   "size": 6714
+  },
+  "templates/case-card.md": {
+   "sha256": "909d106bba6cf0d4261bf1974b09512b904cb0ca8d9d5f330cfd31c6b0572cc6",
+   "size": 631
+  },
+  "templates/counter-case-table.md": {
+   "sha256": "e51b0b017b6ad192cd95b97aeaef65cbb1894bc14e174f8c8fff5bf6f4a2ef08",
+   "size": 775
+  },
+  "templates/meta.example.json": {
+   "sha256": "767d737f76cfd510641fa65b4139c67ee93c1d6ba79fdcb0f0e05ef7f13e7d8c",
+   "size": 393
+  },
+  "templates/report-skeleton.md": {
+   "sha256": "d5add642be99e731d3bc9daac6deba89e9e48aa68b4ef191879cf00e045be357",
+   "size": 4735
+  },
+  "templates/screening-ledger.md": {
+   "sha256": "ad030abc95374d2e852e99dce9b296bcc69d14a69bfc32f4f404dd4368321ca4",
+   "size": 1092
+  },
+  "tests/test_card_evidence_qc.py": {
+   "sha256": "ee364489c37055dab3b326619d760d126036ac55905c9f613bbb0da9d6215b26",
+   "size": 11319
+  },
+  "tests/test_pipeline_smoke.py": {
+   "sha256": "19733825469ddaedfe026432105da4acdcc6b78b6b761e4191baf9586e149f9b",
+   "size": 2327
+  },
+  "tests/test_qc_rules.py": {
+   "sha256": "9eadefa157bc5abccdf1a33995a4789bd7bf0f1e5162fe99fdaef59b943750ed",
+   "size": 4708
+  },
+  "tests/test_regressions.py": {
+   "sha256": "8d0a955d6ac49c2fb0321839cfd0614c329debce2cc18b9356c6038b391430ad",
+   "size": 23335
+  }
+ },
+ "name": "case-law-research-report",
+ "version": "1.5.3"
+}
